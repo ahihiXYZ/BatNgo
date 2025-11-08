@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Quan trọng cho responsive -->
+    <title>Hộp Quà Bất Ngờ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6f2, #ffb3ba, #ffcccb);
+            color: #333;
+            text-align: center;
+            padding: 20px; /* Giảm padding cho mobile */
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-size: 16px; /* Base font-size cho responsive */
+        }
+        .gift-box {
+            width: 250px; /* Desktop */
+            height: 250px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: 5px solid #fff;
+            border-radius: 15px;
+            position: relative;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gift-box::before {
+            content: '🎁';
+            font-size: 50px;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .gift-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
+        }
+        .gift-box.open {
+            transform: rotateY(180deg) scale(0.8);
+            opacity: 0;
+        }
+        .content {
+            display: none;
+            margin-top: 30px; /* Giảm cho mobile */
+            animation: slideIn 1s ease-out;
+        }
+        .content.show {
+            display: block;
+        }
+        h1 {
+            color: #ff1493;
+            font-size: 2.8em; /* Desktop */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.3em; /* Desktop */
+            line-height: 1.7;
+            margin: 20px 0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .story {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px auto;
+            max-width: 650px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 2px solid #ffe6f2;
+        }
+        img {
+            max-width: 350px; /* Desktop */
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: zoomIn 3s ease-out;
+        }
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Cho mobile */
+        }
+        button {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 18px 35px; /* Desktop */
+            font-size: 1.3em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px; /* Tăng margin cho mobile */
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+            min-width: 120px; /* Đảm bảo không quá nhỏ */
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+        }
+        #noBtn {
+            position: relative;
+        }
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+        }
+        .image-modal.show {
+            display: flex;
+        }
+        .image-modal img {
+            width: 100%; /* Đặt width 100% để hình ảnh to ra hết cỡ modal */
+            height: 100%; /* Đặt height 100% để hình ảnh to ra hết cỡ modal */
+            object-fit: cover; /* Để hình ảnh fill hết không gian mà không méo */
+            border-radius: 0; /* Bỏ border-radius để to ra hết */
+            box-shadow: none; /* Bỏ shadow để to ra hết */
+            animation: zoomInModal 0.5s ease-out; /* Giữ animation phóng to */
+        }
+        .image-modal .message {
+            position: absolute;
+            bottom: 20px;
+            color: white;
+            font-size: 1.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            padding: 0 20px;
+        }
+
+        /* Media Queries cho Responsive */
+        @media (max-width: 768px) { /* Tablet và Mobile */
+            body {
+                padding: 15px;
+                font-size: 14px;
+            }
+            .gift-box {
+                width: 200px;
+                height: 200px;
+            }
+            .gift-box::before {
+                font-size: 40px;
+                top: -25px;
+            }
+            h1 {
+                font-size: 2.2em;
+            }
+            p {
+                font-size: 1.1em;
+                max-width: 90%;
+            }
+            .story {
+                padding: 20px;
+                margin: 20px auto;
+                max-width: 90%;
+            }
+            img {
+                max-width: 280px;
+            }
+            button {
+                padding: 15px 25px;
+                font-size: 1.1em;
+                min-width: 100px;
+            }
+            .image-modal .message {
+                font-size: 1.2em;
+                bottom: 10px;
+            }
+            .image-modal img {
+                /* Giữ width và height 100% cho tablet */
+            }
+        }
+        
+        @media (max-width: 480px) { /* Mobile nhỏ */
+            body {
+                padding: 10px;
+                font-size: 12px;
+            }
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+            .gift-box::before {
+                font-size: 30px;
+                top: -20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            p {
+                font-size: 1em;
+                line-height: 1.5;
+            }
+            .story {
+                padding: 15px;
+                margin: 15px auto;
+            }
+            img {
+                max-width: 90%;
+            }
+            button {
+                padding: 12px 20px;
+                font-size: 1em;
+                margin: 5px;
+            }
+            .image-modal img {
+                /* Giữ width và height 100% cho mobile nhỏ */
+            }
+            .image-modal .message {
+                font-size: 1em;
+            }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes zoomInModal {
+            from { transform: scale(0.1); opacity: 0; } /* Bắt đầu từ scale nhỏ hơn để phóng to mạnh hơn */
+            to { transform: scale(1); opacity: 1; }
+        }
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="gift-box" id="giftBox" onclick="openGift()">
+        <p style="color: white; font-weight: bold; font-size: 1.2em;">Nhấn vào để có điều bất ngờ!</p>
+    </div>
+    
+    <div class="content" id="content">
+        <h1>Ê Mày!</h1>
+        
+        <div class="story">
+            <h2>T có điều mún nói :)</h2>
+            <p>Uhm hãy chọn nút bên dưới trước đã :)</p>
+        </div>
+        
+        <!-- Đã xóa hình ảnh kỷ niệm ở đây -->
+        
+        <p>Chọn có hoặc không đi!</p>
+        <div class="buttons">
+            <button onclick="sayYes()">Có</button>
+            <button id="noBtn" onmouseover="moveNoBtn()" onclick="sayNo()">Không</button>
+        </div>
+    </div>
+    
+    <div class="image-modal" id="imageModal">
+        <img src="https://i.ibb.co/N6my6XgY/hehe.jpg" alt="troll">
+        <div class="message">Bất Ngờ Chưa :))</div>
+    </div>
+    
+    <div class="confetti-container" id="confetti"></div>
+    
+    <script>
+        function openGift() {
+            const box = document.getElementById('giftBox');
+            const content = document.getElementById('content');
+            box.classList.add('open');
+            setTimeout(() => {
+                box.style.display = 'none';
+                content.classList.add('show');
+            }, 500);
+        }
+        
+        function sayYes() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            document.getElementById('imageModal').classList.add('show');
+        }
+        
+        function sayNo() {
+            alert('Không được chọn Không! Hãy thử lại nhé! 😘');
+            moveNoBtn();
+        }
+        
+        function moveNoBtn() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+        
+        document.getElementById('imageModal').addEventListener('click', function() {
+            this.classList.remove('show');
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('romanticAudio');
+            audio.play().catch(e => console.log('Autoplay blocked.'));
+        });
+    </script>
+</body>
+</html>
